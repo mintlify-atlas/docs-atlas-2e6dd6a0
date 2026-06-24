@@ -1,10 +1,10 @@
 ---
-title: "Create and Manage Habits in Hábito."
+title: "Habit Management: CRUD, Streaks, and Day Scheduling"
 sidebarTitle: "Habits"
 description: "Full CRUD habit management: create habits with scheduled days and descriptions, mark daily completions, edit settings, and toggle active status."
 ---
 
-In Hábito., a **habit** is the core tracking unit. Each habit is stored in the `habitos` table and belongs to exactly one user. The `Habito` model captures the habit's name, an optional description, the days of the week it should be performed (`dias_semana`), an optional time-of-day suggestion (`horario`), an `activo` boolean flag to suspend a habit without deleting it, and two streak counters: `racha_actual` (current consecutive-day streak) and `mejor_racha` (all-time best streak). Every time a user ticks off a habit for the day, a `RegistroHabito` record is written to a companion table that drives streaks, the heat-map calendar, and the progress charts.
+In Hábito., a **habit** is the core tracking unit. Each habit is stored in the `habitos` table and belongs to exactly one user. The `Habito` model captures the habit's name, an optional description, the days of the week it should be performed (`dias_semana`), an `activo` boolean flag to suspend a habit without deleting it, and two streak counters: `racha_actual` (current consecutive-day streak) and `mejor_racha` (all-time best streak). The model also defines an optional `horario` column (a time-of-day label such as `'Mañana'` or `'Tarde'`), but this field is not read by the creation route — it is reserved for future use and is always `NULL` for newly created habits. Every time a user ticks off a habit for the day, a `RegistroHabito` record is written to a companion table that drives streaks, the heat-map calendar, and the progress charts.
 
 ---
 

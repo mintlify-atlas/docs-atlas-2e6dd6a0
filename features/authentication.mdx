@@ -1,5 +1,5 @@
 ---
-title: "Authenticate Users in Hábito. with Flask-Login"
+title: "Hábito. Authentication: Registration, Login, and Logout"
 sidebarTitle: "Authentication"
 description: "Hábito. uses bcrypt for password hashing and Flask-Login for session management. Covers registration, login, logout, and route protection."
 ---
@@ -13,6 +13,10 @@ Hábito. handles all user authentication through a combination of **bcrypt** pas
 Users create an account by submitting the registration form, which posts to `/auth/registro`.
 
 **Route:** `POST /auth/registro`
+
+<Note>
+  If a user who is already logged in visits `/auth/registro`, the route detects the active session via `current_user.is_authenticated` and immediately redirects them to the dashboard (`pag_principal.inicio`) — the registration form is never shown.
+</Note>
 
 <Steps>
   <Step title="Collect form fields">

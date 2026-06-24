@@ -1,7 +1,7 @@
 ---
-title: "Configuration and Environment Setup for Hábito."
+title: "Configuration and Deployment Setup for Hábito. App"
 sidebarTitle: "Configuration"
-description: "Hábito. is configured via Flask app.config in app/__init__.py. Covers secret key, database URI, SQLAlchemy options, and production deployment considerations."
+description: "Hábito. is configured via Flask app.config in app/__init__.py. Covers the secret key, database URI, SQLAlchemy options, and production deployment steps."
 ---
 
 All configuration for Hábito. lives inside the `create_app()` application factory in `app/__init__.py`. There is no separate config class, `.env` file, or environment variable loading in the current codebase — every value is set directly on `app.config` before any extension is initialised. This is a straightforward setup appropriate for development; see the [Production Considerations](#production-considerations) section for recommended changes before deploying.

@@ -1,7 +1,7 @@
 ---
-title: "HTTP Routes Reference for Hábito."
+title: "Complete HTTP Routes Reference for Hábito. Flask App"
 sidebarTitle: "Routes"
-description: "All HTTP endpoints grouped by Blueprint: auth (/auth), dashboard (/pagina_principal), and habits (/habitos). Includes methods, auth requirements, and redirect behavior."
+description: "All HTTP endpoints grouped by Blueprint: auth, dashboard, and habits. Documents methods, auth requirements, redirects, and flash messages for each route."
 ---
 
 Hábito. organises its HTTP surface into three Flask **Blueprints**, each registered inside `create_app()` in `app/__init__.py`. The `auth_bp` blueprint (prefix `/auth`) handles registration, login, and logout. The `pag_principal_bp` blueprint (prefix `/pagina_principal`) owns the main dashboard. The `habito_bp` blueprint (prefix `/habitos`) manages the full habit CRUD lifecycle. There is also a bare root route (`/`) that immediately redirects every visitor to the login page.

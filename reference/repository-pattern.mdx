@@ -1,7 +1,7 @@
 ---
-title: "Repository Pattern in Hábito.: Data Access Layer"
+title: "Hábito. Repository Pattern: Data Access Layer Guide"
 sidebarTitle: "Repository Pattern"
-description: "Hábito. uses the Repository pattern to isolate all database queries. HabitoRepository and UsuarioRepository are the only classes that call db.session directly."
+description: "Hábito. uses the Repository pattern to isolate database queries. HabitoRepository and UsuarioRepository are the only classes allowed to call db.session."
 ---
 
 The Repository pattern is a data-access design pattern in which all SQL queries are centralised inside dedicated "repository" classes, completely separate from the HTTP routes that consume them. In Hábito., `HabitoRepository` and `UsuarioRepository` are the **only** places in the codebase that call `db.session` directly. Routes call repository methods; they never construct queries themselves. This separation keeps the route code thin and readable, makes the query logic easy to locate and change in one place, and makes it straightforward to swap or mock the data layer in tests without touching any controller code.

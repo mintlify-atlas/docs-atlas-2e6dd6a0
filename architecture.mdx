@@ -1,7 +1,7 @@
 ---
-title: "Hábito. Project Architecture and Layers"
+title: "Hábito. Project Architecture: Layers and Data Flow"
 sidebarTitle: "Architecture"
-description: "Hábito. follows a strict MVC-inspired layered architecture: Models define the schema, Repositories handle all DB queries, Services run business logic, and Routes handle HTTP."
+description: "Hábito. uses a four-layer MVC architecture: Models define the schema, Repositories own all DB access, Services run business logic, and Routes accept HTTP."
 ---
 
 Hábito. is structured around a four-layer, MVC-inspired pattern that enforces a clean separation of concerns at every level of the stack. Each layer has a single, well-defined responsibility: **Models** declare what data looks like, **Repositories** are the sole gateway to the database, **Services** perform complex business logic that would otherwise bloat the route handlers, and **Routes** (Flask Blueprints) translate HTTP requests and form submissions into calls against the lower layers. This strict separation makes it straightforward to test, extend, or replace any individual layer without touching the others.
@@ -32,7 +32,7 @@ SISTEMA-HABITOS/
     │   ├── pagina_principal.py    # Blueprint: /pagina_principal
     │   └── habito.py              # Blueprint: /habitos
     ├── templates/                 # Jinja2 HTML templates
-    └── static/                    # CSS, JS, and image assets
+    └── static/                    # CSS, JS, and audio assets
 ```
 
 ---
