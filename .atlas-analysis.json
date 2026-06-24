@@ -1,0 +1,81 @@
+{
+  "projectType": "saas",
+  "projectName": "Hábito.",
+  "projectDescription": "A web application built with Flask for tracking, managing, and visually analyzing daily habits, featuring authentication, streaks, heat maps, and interactive progress charts.",
+  "theme": "almond",
+  "primaryColor": "#235336",
+  "lightColor": "#e8f5ee",
+  "darkColor": "#14301f",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "architecture"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/authentication",
+              "features/habits",
+              "features/dashboard",
+              "features/progress"
+            ]
+          },
+          {
+            "group": "Technical Reference",
+            "pages": [
+              "reference/data-models",
+              "reference/routes",
+              "reference/repository-pattern",
+              "reference/configuration"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Secure user authentication with bcrypt password hashing and Flask-Login session management",
+    "Full CRUD habit management with name, description, scheduled days, and time-of-day settings",
+    "Automatic streak tracking (current streak and personal best streak) per habit",
+    "Monthly heat-map calendar on the dashboard highlighting productive days",
+    "Interactive 30-day progress line chart powered by Plotly Express and Pandas",
+    "Active/Inactive habit filtering to pause habits without deleting history",
+    "Daily habit completion toggle (mark/unmark) with real-time streak updates",
+    "Responsive, mobile-friendly UI built with pure HTML5, CSS3, and Jinja2 templates",
+    "Clean layered architecture: Models → Repositories → Services → Routes (MVC)"
+  ],
+  "publicApiSurface": [
+    "GET /auth/registro — Registration page",
+    "POST /auth/registro — Create new user account",
+    "GET /auth/inicio_sesion — Login page",
+    "POST /auth/inicio_sesion — Authenticate user",
+    "GET /auth/cerrar_sesion — Logout current user",
+    "GET /pagina_principal/inicio — Main dashboard",
+    "GET /habitos/mis_habitos?estado={activos|inactivos|todos} — List habits with filter",
+    "POST /habitos/crear — Create a new habit",
+    "GET /habitos/editar/<id> — Edit habit form",
+    "POST /habitos/editar/<id> — Update habit data",
+    "POST /habitos/eliminar/<id> — Delete a habit",
+    "POST /habitos/completar/<id> — Toggle habit completion for today",
+    "GET /habitos/visualizar_progreso/<id> — View 30-day progress chart",
+    "HabitoRepository.obtener_habitos_por_usuario(usuario_id, estado)",
+    "HabitoRepository.obtener_habito_por_id(habito_id)",
+    "HabitoRepository.crear_habito(nombre, usuario_id, dias_semana, descripcion)",
+    "HabitoRepository.editar_habito(habito_id, nombre, descripcion, dias_semana, activo)",
+    "HabitoRepository.eliminar_habito(id_habito)",
+    "HabitoRepository.marcar_completado_hoy(id_habito)",
+    "HabitoRepository.obtener_dias_activos_mes(usuario_id, anio, mes)",
+    "UsuarioRepository.crear_usuario(correo, contrasena_plana, nombre_usuario)",
+    "UsuarioRepository.obtener_usuario_por_correo(correo)",
+    "UsuarioRepository.verificar_credenciales(correo, contrasena_plana)",
+    "EstadisticasService.generar_grafica_ultimos_dias(registros, dias=30)"
+  ]
+}
